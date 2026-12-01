@@ -1,11 +1,11 @@
-/* ══ Integraciones — port de @reui/c-carousel-6 (shadcn) ═════════
-   El sitio no tiene build step, asi que se usa el mismo motor que
-   el Carousel de shadcn (Embla, via CDN) con las mismas opciones:
-   align "center" + loop, y botones anterior/siguiente.
+/* ══ Integraciones — cinta de logos en movimiento continuo ══════
+   Animacion CSS (sin librerias): la lista se pinta dos veces y se
+   desplaza -50%, asi el bucle no tiene saltos. Se pausa al pasar el
+   cursor o al mantener presionado.
    Logos en assets/, con el nombre indicado en `file`. Si falta un
    archivo se muestra el nombre. `zoom` compensa margenes internos. */
 (function () {
-  const { useCallback, useEffect, useRef, useState } = React;
+  const { useState } = React;
 
   const ITEMS = [
     { name: "Culqi", file: "qulqi.png" },
@@ -36,27 +36,14 @@
   }
 
   function IntegrationsCarousel() {
-    const viewport = useRef(null);
-    const api = useRef(null);
-
-    useEffect(() => {
-      if (!viewport.current || !window.EmblaCarousel) return;
-      api.current = window.EmblaCarousel(viewport.current, { align: "center", loop: true });
-      return () => { api.current.destroy(); api.current = null; };
-    }, []);
-
-    const move = useCallback((dir) => {
-      if (api.current) {
-        if (dir < 0) api.current.scrollPrev(); else api.current.scrollNext();
-      } else if (viewport.current) {
-        viewport.current.scrollBy({ left: dir * 240, behavior: "smooth" });
-      }
-    }, []);
-
-    const onKey = (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); move(-1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); move(1); }
-    };
+    // La segunda copia es decorativa: se oculta a lectores de pantalla.
+    const group = (copy) => (
+      <ul className="ig-group" aria-hidden={copy ? "true" : undefined} data-no-translate="true">
+        {ITEMS.map((it) => (
+          <li className="ig-item" key={it.file}><Logo name={it.name} file={it.file} zoom={it.zoom} /></li>
+        ))}
+      </ul>
+    );
 
     return (
       <section className="ig" id="integraciones" aria-labelledby="ig-title">
@@ -66,18 +53,11 @@
             <p>Cobra pensiones con Culqi: tarjetas y Yape. Conecta tus clases y tu facturación.</p>
           </div>
 
-          <div className="ig-carousel" role="region" aria-roledescription="carrusel" aria-label="Integraciones de KUI" onKeyDown={onKey}>
-            <button type="button" className="ig-arrow" onClick={() => move(-1)} aria-label="Integración anterior">‹</button>
-            <div className={`ig-viewport ${window.EmblaCarousel ? "" : "is-native"}`} ref={viewport}>
-              <ul className="ig-track" data-no-translate="true">
-                {ITEMS.map((it) => (
-                  <li className="ig-slide" key={it.file}>
-                    <div className="ig-card"><Logo name={it.name} file={it.file} zoom={it.zoom} /></div>
-                  </li>
-                ))}
-              </ul>
+          <div className="ig-marquee">
+            <div className="ig-track">
+              {group(false)}
+              {group(true)}
             </div>
-            <button type="button" className="ig-arrow" onClick={() => move(1)} aria-label="Integración siguiente">›</button>
           </div>
         </div>
       </section>
