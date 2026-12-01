@@ -354,6 +354,11 @@ function ContactForm() {
         />
       </label>
 
+      <label className="field-consent">
+        <input type="checkbox" required />
+        <span>Acepto que KUI CORP S.A.C. use estos datos para responder mi consulta, según la <a href="privacidad.html" target="_blank">Política de Privacidad</a>.</span>
+      </label>
+
       <div className="form-actions">
         <button type="submit" className="btn btn-primary">
           Enviar por WhatsApp
@@ -389,9 +394,9 @@ function Contact() {
             </p>
 
             <div className="contact-channels">
-              <a className="contact-channel" href="mailto:kui.sitooo@gmail.com">
+              <a className="contact-channel" href="mailto:edukui.peru@gmail.com">
                 <span className="contact-channel-label mono">Email</span>
-                <span className="contact-channel-v">kui.sitooo@gmail.com</span>
+                <span className="contact-channel-v">edukui.peru@gmail.com</span>
               </a>
               <a className="contact-channel" href="https://wa.me/51902487635" target="_blank" rel="noreferrer">
                 <span className="contact-channel-label mono">WhatsApp</span>

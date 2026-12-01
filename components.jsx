@@ -373,7 +373,7 @@ const HERO_SLIDES = [
     align: "left",
     pos: "62% 22%",
     title: <>Conoce <em>Plan Rocket</em><br /><em>3 meses gratis</em>.</>,
-    text: "¿Tu colegio recién empieza su digitalización? Despega con KUI: 3 meses gratis con onboarding, migración de datos y capacitación. Luego continúas con el Plan Base.",
+    text: "¿Tu colegio recién empieza su digitalización? Despega con KUI: 3 meses gratis con onboarding, migración de datos y capacitación. Gratis dentro del primer año de un contrato mínimo de 2 años; luego Plan Base desde S/ 300 + IGV.",
     cta: { label: "Empieza gratis", href: "productos.html#planes" },
   },
   {
@@ -874,8 +874,8 @@ function CTA() {
             <em>algo serio</em>.
           </h2>
           <div className="cta-actions">
-            <a className="btn btn-primary" href="mailto:kui.sitooo@gmail.com">
-              kui.sitooo@gmail.com
+            <a className="btn btn-primary" href="mailto:edukui.peru@gmail.com">
+              edukui.peru@gmail.com
               <svg className="arr" viewBox="0 0 16 16" fill="none">
                 <path d="M3 13L13 3M13 3H5M13 3V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -950,8 +950,9 @@ function Footer() {
           <div className="footer-col footer-anim">
             <h4>Contacto</h4>
             <ul>
-              <li><a href="mailto:kui.sitooo@gmail.com">kui.sitooo@gmail.com</a></li>
+              <li><a href="mailto:edukui.peru@gmail.com">edukui.peru@gmail.com</a></li>
               <li><a href="https://wa.me/51902487635" target="_blank" rel="noreferrer">+51 902 487 635</a></li>
+              <li>Calle Los Naturalistas 104, La Molina, Lima</li>
             </ul>
           </div>
           <div className="footer-col footer-anim">
@@ -977,13 +978,25 @@ function Footer() {
           </div>
         </div>
 
+        <div className="footer-legal footer-anim" data-no-translate="true">
+          <span>KUI CORP S.A.C. · RUC 20616888642</span>
+          <a className="footer-libro" href="libro-reclamaciones.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M12 6c-2-1.5-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14c-4-.5-7 0-9 1.5zM12 6v14" strokeLinejoin="round" />
+            </svg>
+            Libro de Reclamaciones
+          </a>
+        </div>
+
         {/* Bottom bar */}
         <div className="footer-bot footer-anim">
-          <span>© 2026 kui studio — Lima, Perú</span>
+          <span>© 2026 KUI CORP S.A.C. — Lima, Perú</span>
           <span className="footer-bot-right mono">
             <a href="terminos.html">Términos y condiciones</a>
             <span className="footer-bot-sep" aria-hidden="true">·</span>
-            <a href="mailto:kui.sitooo@gmail.com">kui.sitooo@gmail.com</a>
+            <a href="privacidad.html">Privacidad</a>
+            <span className="footer-bot-sep" aria-hidden="true">·</span>
+            <a href="mailto:edukui.peru@gmail.com">edukui.peru@gmail.com</a>
           </span>
         </div>
       </div>
@@ -992,38 +1005,11 @@ function Footer() {
 }
 
 /* ============================================================
-   PromoModal — "3 meses gratis" entry offer with countdown
+   PromoModal — "3 meses gratis" (contrato minimo 2 años)
    Image slot: assets/promo.png (id promo-modal-image)
    ============================================================ */
-function getMonthEnd() {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
-}
-
-function useCountdown(target) {
-  const calc = useCallback(() => {
-    const diff = Math.max(0, target - Date.now());
-    const s = Math.floor(diff / 1000);
-    return {
-      days: Math.floor(s / 86400),
-      hours: Math.floor((s % 86400) / 3600),
-      mins: Math.floor((s % 3600) / 60),
-      secs: s % 60,
-      done: diff === 0,
-    };
-  }, [target]);
-  const [t, setT] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setT(calc()), 1000);
-    return () => clearInterval(id);
-  }, [calc]);
-  return t;
-}
-
 function PromoModal() {
   const [open, setOpen] = useState(false);
-  const [monthEnd] = useState(() => getMonthEnd().getTime());
-  const cd = useCountdown(monthEnd);
   const closeRef = useRef(null);
   const whatsapp =
     "https://wa.me/51902487635?text=" +
@@ -1054,14 +1040,6 @@ function PromoModal() {
 
   if (!open) return null;
 
-  const pad = (n) => String(n).padStart(2, "0");
-  const units = [
-    { label: "días", val: cd.days },
-    { label: "horas", val: cd.hours },
-    { label: "min", val: cd.mins },
-    { label: "seg", val: cd.secs },
-  ];
-
   return (
     <div className="promo-overlay" onClick={close} role="dialog" aria-modal="true" aria-labelledby="promo-title">
       <div className="promo-modal" onClick={(e) => e.stopPropagation()}>
@@ -1080,33 +1058,24 @@ function PromoModal() {
             shape="rect"
             radius="0"
           ></image-slot>
-          <div className="promo-visual-badge mono">Oferta limitada</div>
+          <div className="promo-visual-badge mono">Para instituciones</div>
         </div>
 
         <div className="promo-body">
           <div className="promo-tag mono">
             <span className="promo-tag-dot" aria-hidden="true" />
-            Promoción del mes
+            Promoción KUI
           </div>
           <h2 className="promo-title" id="promo-title">
             3 meses<br /><em>gratis</em>.
           </h2>
           <p className="promo-desc">
             Activa KUI en tu institución y obtén tus <strong>3 primeros meses sin costo</strong>.
-            La promoción termina al finalizar el mes.
           </p>
-
-          <div className="promo-countdown" aria-label="Tiempo restante de la promoción">
-            {units.map((u, i) => (
-              <React.Fragment key={u.label}>
-                <div className="promo-cd-unit">
-                  <span className="promo-cd-num">{pad(u.val)}</span>
-                  <span className="promo-cd-label mono">{u.label}</span>
-                </div>
-                {i < units.length - 1 && <span className="promo-cd-sep" aria-hidden="true">:</span>}
-              </React.Fragment>
-            ))}
-          </div>
+          <p className="promo-terms">
+            Los 3 meses son parte del primer año de un contrato mínimo de 2 años. Luego, Plan Base desde S/ 300 + IGV al mes.{" "}
+            <a href="terminos.html#plan">Ver condiciones</a>.
+          </p>
 
           <div className="promo-actions">
             <a className="btn btn-primary promo-cta" href={whatsapp} target="_blank" rel="noreferrer" onClick={close}>

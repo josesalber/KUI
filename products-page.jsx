@@ -1003,26 +1003,26 @@ function ModulesSection() {
 
 /* ── Plans comparison data ── */
 const PLAN_FEATURES = [
-  { label: "Prueba Gratuita", vals: ["check", "check", "check"] },
-  { label: "Pasarela de pagos", vals: ["no", "check", "check"] },
-  { label: "Registro de calificaciones y gestión de libretas", vals: ["no", "check", "check"] },
-  { label: "Servidor y Dominio", vals: ["check", "check", "check"] },
-  { label: "Página web informativa", vals: ["no", "check", "check"] },
-  { label: "Oportunidades, inscripciones y matrículas", vals: ["no", "check", "check"] },
-  { label: "Documentos digitales", vals: ["check", "check", "check"] },
-  { label: "Gestión de docentes y administrativos", vals: ["no", "check", "check"] },
-  { label: "Diseño curricular (sedes, niveles, grados, secciones, áreas y asignaturas)", vals: ["no", "check", "check"] },
-  { label: "Programación de horarios, aulas y docentes", vals: ["no", "check", "check"] },
-  { label: "Evaluación y control de asistencia", vals: ["no", "check", "check"] },
-  { label: "Cierre de calificaciones por periodo", vals: ["no", "check", "check"] },
-  { label: "Aula Virtual (Cronología, Clases en vivo, Exámenes, tareas, material de estudio, foro y más)", vals: ["check", "check", "check"] },
-  { label: "Notificaciones a docentes y estudiantes", vals: ["no", "check", "check"] },
-  { label: "Gestión financiera", vals: ["no", "check", "check"] },
-  { label: "Migración inicial de datos", vals: ["paid", "check", "check"] },
-  { label: "Mensajería en los diferentes módulos", vals: ["paid", "check", "check"] },
-  { label: "Chat institucional", vals: ["paid", "check", "check"] },
-  { label: "Constancias de no adeudo", vals: ["paid", "check", "check"] },
-  { label: "Capacitaciones para Administrativos, docentes, padres de familia y alumnado en general", vals: ["paid", "check", "check"] },
+  { label: "Prueba Gratuita", val: "check" },
+  { label: "Pasarela de pagos", val: "check" },
+  { label: "Registro de calificaciones y gestión de libretas", val: "check" },
+  { label: "Servidor y Dominio", val: "check" },
+  { label: "Página web informativa", val: "check" },
+  { label: "Oportunidades, inscripciones y matrículas", val: "check" },
+  { label: "Documentos digitales", val: "check" },
+  { label: "Gestión de docentes y administrativos", val: "check" },
+  { label: "Diseño curricular (sedes, niveles, grados, secciones, áreas y asignaturas)", val: "check" },
+  { label: "Programación de horarios, aulas y docentes", val: "check" },
+  { label: "Evaluación y control de asistencia", val: "check" },
+  { label: "Cierre de calificaciones por periodo", val: "check" },
+  { label: "Aula Virtual (Cronología, Clases en vivo, Exámenes, tareas, material de estudio, foro y más)", val: "check" },
+  { label: "Notificaciones a docentes y estudiantes", val: "check" },
+  { label: "Gestión financiera", val: "check" },
+  { label: "Migración inicial de datos", val: "check" },
+  { label: "Mensajería en los diferentes módulos", val: "check" },
+  { label: "Chat institucional", val: "check" },
+  { label: "Constancias de no adeudo", val: "check" },
+  { label: "Capacitaciones para Administrativos, docentes, padres de familia y alumnado en general", val: "check" },
 ];
 
 function PlansComparisonTable() {
@@ -1035,7 +1035,6 @@ function PlansComparisonTable() {
   const CellVal = ({ val }) => {
     if (val === "check") return <span className="pct-check"><CheckIcon /></span>;
     if (val === "no") return <span className="pct-no" aria-label="No incluido">—</span>;
-    if (val === "paid") return <span className="pct-paid">S/.</span>;
     return null;
   };
 
@@ -1050,10 +1049,8 @@ function PlansComparisonTable() {
           <thead>
             <tr>
               <th className="pct-feat-col">Características</th>
-              <th className="pct-th"><span className="pct-th-name">Otras plataformas</span></th>
               <th className="pct-th pct-th-rec">
-                <span className="pct-badge">Recomendado</span>
-                <span className="pct-th-name">KUI Crecimiento</span>
+                <span className="pct-th-name">KUI</span>
               </th>
             </tr>
           </thead>
@@ -1061,9 +1058,7 @@ function PlansComparisonTable() {
             {PLAN_FEATURES.map((feat, i) => (
               <tr key={i} className={i % 2 === 0 ? "pct-row-alt" : ""}>
                 <td className="pct-label">{feat.label}</td>
-                {feat.vals.slice(0, 2).map((v, j) => (
-                  <td key={j} className={`pct-cell ${j === 1 ? "pct-cell-rec" : ""}`}><CellVal val={v} /></td>
-                ))}
+                <td className="pct-cell pct-cell-rec"><CellVal val={feat.val} /></td>
               </tr>
             ))}
           </tbody>
@@ -1088,9 +1083,6 @@ function PlansSection() {
 
   const monthly = PPC_BASE + Math.max(0, students - PPC_THRESHOLD); // 270 + 1/alumno sobre 300
   const shown = period === "mes" ? monthly : monthly * 12;
-  // Referencia de mercado (otras plataformas académicas en Perú suelen cobrar
-  // una base más alta, más por alumno y módulos/soporte aparte). Sin nombres.
-  const otherMonthly = Math.round(450 + Math.max(0, students - PPC_THRESHOLD) * 2.5);
   const fmt = (n) => `S/ ${n.toLocaleString("es-PE")}`;
   const pct = (students - PPC_MIN) / (PPC_MAX - PPC_MIN); // 0..1
 
@@ -1099,25 +1091,25 @@ function PlansSection() {
       name: "Plan Base",
       desc: "Ideal para instituciones que quieren comenzar con gestión ordenada y rápida implementación. Precio según los alumnos que elijas en el slider.",
       price: fmt(shown),
-      period: period === "mes" ? "mensuales" : "anuales",
+      period: period === "mes" ? "mensuales + IGV" : "anuales + IGV",
       note: `${students.toLocaleString("es-PE")} alumnos`,
       visual: "assets/kuiplanes.png",
       featured: true,
       href: whatsappBase + encodeURIComponent(
-        `Hola KUI, me interesa el Plan Base.\nAlumnos: ${students.toLocaleString("es-PE")}\nPrecio estimado: ${fmt(monthly)} / mes${period === "ano" ? ` (${fmt(monthly * 12)} / año)` : ""}`
+        `Hola KUI, me interesa el Plan Base.\nAlumnos: ${students.toLocaleString("es-PE")}\nPrecio estimado: ${fmt(monthly)} + IGV / mes${period === "ano" ? ` (${fmt(monthly * 12)} + IGV / año)` : ""}`
       ),
       cta: "Empezar",
     },
     {
       name: "Plan Rocket",
-      desc: "¿Tu colegio recién empieza su digitalización? Accede GRATIS a KUI durante 3 meses: onboarding guiado, migración de datos y capacitación incluidas. Al terminar los 3 meses, tu colegio pasa al Plan Base.",
+      desc: "¿Tu colegio recién empieza su digitalización? Accede GRATIS a KUI durante 3 meses: onboarding guiado, migración de datos y capacitación incluidas. Los 3 meses son parte del primer año de un contrato mínimo de 2 años. Al terminar los 3 meses, tu colegio pasa al Plan Base.",
       price: "Gratis 3 meses",
       period: "luego Plan Base",
-      note: "Gratis 3 meses · después continúa como Plan Base",
+      note: "3 meses gratis dentro del primer año · contrato mínimo 2 años · luego Plan Base desde S/ 300 + IGV",
       visual: "assets/rocket.png",
       rocket: true,
       featured: false,
-      href: whatsappBase + encodeURIComponent("Hola KUI, quiero el Plan Rocket (3 meses gratis y luego Plan Base)."),
+      href: whatsappBase + encodeURIComponent("Hola KUI, quiero el Plan Rocket (3 meses gratis dentro del primer año, contrato mínimo de 2 años y luego Plan Base)."),
       cta: "Empezar gratis",
     },
   ];
@@ -1152,7 +1144,7 @@ function PlansSection() {
               <div className="ppc-top">
                 <div className="ppc-price">
                   <span className="ppc-price-num">{fmt(shown)}</span>
-                  <span className="ppc-price-per">/ {period === "mes" ? "mes" : "año"}</span>
+                  <span className="ppc-price-per">+ IGV / {period === "mes" ? "mes" : "año"}</span>
                 </div>
                 <div className="ppc-switch" role="tablist" aria-label="Periodo de facturación">
                   <button
@@ -1196,23 +1188,7 @@ function PlansSection() {
                 </div>
               </div>
               <div className="ppc-note mono">
-                {students.toLocaleString("es-PE")} alumnos · S/300 base · +S/1 por alumno sobre 300
-              </div>
-
-              <div className="ppc-compare" aria-label="Comparación de precios con otras plataformas">
-                <div className="ppc-compare-row is-other">
-                  <span className="ppc-compare-label mono">Otras plataformas</span>
-                  <span className="ppc-compare-bar"><span className="ppc-compare-fill" style={{ width: "100%" }} /></span>
-                  <span className="ppc-compare-val">desde {fmt(otherMonthly)}<small>/mes</small></span>
-                </div>
-                <div className="ppc-compare-row is-kui">
-                  <span className="ppc-compare-label mono">KUI · Plan Base</span>
-                  <span className="ppc-compare-bar"><span className="ppc-compare-fill" style={{ width: `${Math.round((monthly / otherMonthly) * 100)}%` }} /></span>
-                  <span className="ppc-compare-val">{fmt(monthly)}<small>/mes</small></span>
-                </div>
-                <p className="ppc-compare-foot mono">
-                  Precios referenciales del mercado. Con KUI, implementación, soporte y todos los módulos van incluidos.
-                </p>
+                {students.toLocaleString("es-PE")} alumnos · S/300 base · +S/1 por alumno sobre 300 · no incluye IGV (18%) · contrato mínimo 2 años
               </div>
             </div>
 
