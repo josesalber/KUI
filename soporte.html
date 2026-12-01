@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soporte · KUI</title>
+  <meta name="description" content="Centro de soporte de KUI: registra un ticket para tu institución." />
+  <meta name="theme-color" content="#ee5a1f" />
+  <link rel="canonical" href="https://kuiweb.com/soporte.html" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="legal.css" />
+</head>
+
+<body>
+  <div class="doc-topbar">
+    <a class="doc-brand" href="index.html"><img src="assets/logo.png" alt="KUI" /> kui</a>
+    <a class="doc-back" href="index.html">Volver a KUI</a>
+  </div>
+
+  <main class="doc-wrap">
+    <div class="doc-kicker">Soporte</div>
+    <h1 class="doc-h1">¿En qué te ayudamos?</h1>
+    <p class="doc-meta">Registra tu caso y te respondemos por correo o WhatsApp.</p>
+    <form class="lr-form" id="tk">
+      <fieldset><legend>Tus datos</legend>
+        <div class="lr-grid">
+          <label>Nombres y apellidos<input name="nombre" required maxlength="120" autocomplete="name" /></label>
+          <label>Institución<input name="institucion" required maxlength="150" autocomplete="organization" /></label>
+          <label>Correo electrónico<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
+          <label>Teléfono / WhatsApp<input name="telefono" type="tel" required maxlength="20" autocomplete="tel" /></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Tu caso</legend>
+        <div class="lr-grid">
+          <label>Categoría<select name="categoria">
+            <option value="ACCESO">Acceso o contraseña</option>
+            <option value="ACADEMICO">Académico</option>
+            <option value="PAGOS">Pagos y facturación</option>
+            <option value="ERROR">Error del sistema</option>
+            <option value="LICENCIA">Licencia</option>
+            <option value="OTRO">Otro</option>
+          </select></label>
+          <label>Urgencia<select name="prioridad">
+            <option value="BAJA">Baja: es una consulta</option>
+            <option value="MEDIA" selected>Media: me afecta, pero puedo trabajar</option>
+            <option value="ALTA">Alta: una función no me deja trabajar</option>
+            <option value="CRITICA">Crítica: nadie puede usar el sistema</option>
+          </select></label>
+        </div>
+        <label>Asunto<input name="asunto" required maxlength="150" /></label>
+        <label>Describe el problema<textarea name="descripcion" rows="6" required minlength="10" maxlength="4000" placeholder="Qué pasó, en qué pantalla y desde cuándo. No incluyas contraseñas."></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+        <label class="lr-check"><input type="checkbox" required /><span>Acepto la <a href="privacidad.html" target="_blank">Política de Privacidad</a>.</span></label>
+      </fieldset>
+      <button class="lr-btn" type="submit">Enviar ticket</button>
+    </form>
+    <div class="doc-note lr-out" id="tk-out" role="status"></div>
+    <p class="legal-id">¿Es urgente? WhatsApp <a href="https://wa.me/51902487635?text=Hola%20KUI%2C%20necesito%20soporte." target="_blank" rel="noreferrer">+51 902 487 635</a> o <a href="mailto:edukui.peru@gmail.com">edukui.peru@gmail.com</a>. Para reclamos formales usa el <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>.</p>
+    <div class="doc-foot">
+      © 2026 KUI CORP S.A.C. · RUC 20616888642<br />
+      <a href="terminos.html">Términos y Condiciones</a> · <a href="privacidad.html">Política de Privacidad</a> · <a href="libro-reclamaciones.html">Libro de Reclamaciones</a>
+    </div>
+  </main>
+  <script>
+    // Backend central. Contrato en MEMBRESIA/BACKEND_SOPORTE.md
+    const TICKETS_ENDPOINT = "https://api.kuiweb.com/api/public/soporte/tickets";
+    const form = document.getElementById("tk"), out = document.getElementById("tk-out");
+    const button = form.querySelector("button");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      out.textContent = "Enviando... puede tardar unos segundos.";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45000);
+      try {
+        const r = await fetch(TICKETS_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), signal: ctrl.signal });
+        if (!r.ok) throw new Error();
+        const { codigo } = await r.json();
+        out.textContent = "Ticket registrado: " + codigo + ". Guarda este código. Te contactaremos a " + d.email + ".";
+        form.reset();
+      } catch (err) {
+        // Sin backend o sin conexion: no se pierde lo escrito, se envia por WhatsApp
+        const texto = "Soporte KUI\nInstitución: " + d.institucion + "\nNombre: " + d.nombre + "\nCorreo: " + d.email +
+          "\nCategoría: " + d.categoria + "\nUrgencia: " + d.prioridad + "\nAsunto: " + d.asunto + "\n\n" + d.descripcion.slice(0, 1200);
+        const a = document.createElement("a");
+        a.href = "https://wa.me/51902487635?text=" + encodeURIComponent(texto);
+        a.target = "_blank"; a.rel = "noreferrer"; a.textContent = "Enviar mi caso por WhatsApp";
+        out.textContent = "No pudimos registrar el ticket. Tu texto sigue en el formulario. ";
+        out.appendChild(a);
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+        out.scrollIntoView({ block: "nearest" });
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -37,6 +37,7 @@ const DICT = {
   "Hablemos":       { en: "Let's talk", ru: "Поговорим",    ja: "話そう",    zh: "聊聊" },
   "Adquiere":       { en: "Get started", ru: "Начать",       ja: "始める",    zh: "立即获取" },
   "Empieza gratis": { en: "Start free",  ru: "Начать бесплатно", ja: "無料で始める", zh: "免费开始" },
+  "Soporte":        { en: "Support",     ru: "Поддержка",    ja: "サポート",  zh: "支持" },
   "Volver a KUI":   { en: "Back to KUI", ru: "Назад в KUI", ja: "KUIに戻る", zh: "返回 KUI" },
 
   // ───── Hero ─────

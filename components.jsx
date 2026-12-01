@@ -331,6 +331,7 @@ function Nav() {
           {link("estudio", "Estudio")}
           */}
           {link("contacto#contacto", "Contacto")}
+          <a className="nav-link" href="soporte.html"><T>Soporte</T></a>
           <LanguageSwitcher />
           <a
             className="nav-cta"
@@ -950,6 +951,7 @@ function Footer() {
           <div className="footer-col footer-anim">
             <h4>Contacto</h4>
             <ul>
+              <li><a href="soporte.html">Soporte técnico</a></li>
               <li><a href="mailto:edukui.peru@gmail.com">edukui.peru@gmail.com</a></li>
               <li><a href="https://wa.me/51902487635" target="_blank" rel="noreferrer">+51 902 487 635</a></li>
               <li>Calle Los Naturalistas 104, La Molina, Lima</li>
