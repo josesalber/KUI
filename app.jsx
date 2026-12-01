@@ -118,6 +118,7 @@ function App() {
     body = (
       <main>
         <HeroCarousel />
+        {window.IntegrationsCarousel && <window.IntegrationsCarousel />}
         <ProductsPageFull />
       </main>
     );
