@@ -8280,10 +8280,11 @@ body.has-custom-cursor button { cursor: none !important; }
   object-fit: cover;
   object-position: 75% center;
 }
-/* Degradado del pie más corto en este caso: el de 180 px tapaba la franja
-   "Sé parte de los primeros 10" del arte. */
-@media (min-aspect-ratio: 16/9) {
-  .hc:has(.hc-slide--banner-active)::after { height: 56px; }
+/* Degradado blanco del pie, más suave en este slide: el normal (180 px, casi
+   blanco desde la mitad) borraba la franja "Sé parte de los primeros 10". */
+.hc:has(.hc-slide--banner-active)::after {
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 55%, #ffffff 100%);
 }
 /* Pantallas horizontales menos anchas (16:10, 4:3): recortar cortaría el
    texto. La imagen va a todo el ancho, pegada arriba, y el espacio de abajo
@@ -8297,7 +8298,8 @@ body.has-custom-cursor button { cursor: none !important; }
    no se muestra el botón extra ni las flechas, que tapaban la imagen. */
 .hc-banner-cta { display: none; }
 @media (max-aspect-ratio: 1/1) {
-  .hc-banner { padding-top: 72px; }
-  .hc-banner-img { object-fit: contain; object-position: center; }
+  /* El arte vertical llena el slide debajo del menú, sin franjas negras */
+  .hc-banner { padding-top: 64px; }
+  .hc-banner-img { object-fit: cover; object-position: center top; }
   .hc:has(.hc-slide--banner-active) .hc-arrow { opacity: 0; pointer-events: none; }
 }
