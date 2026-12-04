@@ -8220,3 +8220,70 @@ body.has-custom-cursor button { cursor: none !important; }
 @media (max-width: 700px) { .ig-item { flex-basis: 150px; height: 70px; padding: 8px 22px; } .ig-track { animation-duration: 20s; } .ig { padding-top: 32px; } }
 /* Con el enlace Soporte, el menu necesita menos separacion en tablet */
 @media (min-width: 769px) and (max-width: 900px) { .nav-links { gap: 14px; } }
+
+/* ============================================================
+   Campaña Matrícula 2027 — modal tipo banner y sección en home
+   ============================================================ */
+.promo-modal--banner {
+  grid-template-columns: 1fr;
+  width: min(760px, 100%);
+}
+.promo-modal--banner .promo-body { padding: 24px 32px 28px; }
+.promo-banner { display: block; }
+.promo-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: cover;
+}
+.promo-title--sm { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
+.promo-modal--banner .promo-desc { max-width: none; margin-bottom: 10px; }
+.promo-terms { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin: 0 0 20px; }
+.promo-terms a { color: var(--orange-deep); }
+
+@media (max-width: 720px) {
+  .promo-modal--banner { width: min(480px, 100%); }
+  .promo-modal--banner .promo-body { padding: 20px 20px 24px; }
+}
+
+/* Slide "Matrícula 2027" del carrusel principal: imagen completa con texto propio */
+.hc-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 0 0;
+  background: #1a120c;
+  overflow: hidden;
+}
+.hc-banner-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(1.1) brightness(0.45);
+  opacity: 0.9;
+}
+.hc-banner picture { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+.hc-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+/* El degradado blanco del pie tapaba la franja de beneficios del banner */
+.hc::after { transition: opacity 0.6s ease; }
+.hc:has(.hc-slide--banner-active)::after { opacity: 0; }
+
+/* Botón visible del banner solo en pantallas verticales, donde sobra espacio */
+.hc-banner-cta { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  .hc-banner { flex-direction: column; gap: 28px; }
+  .hc-banner picture { height: auto; }
+  .hc-banner-cta { display: inline-flex; position: relative; z-index: 2; }
+  .hc:has(.hc-slide--banner-active) .hc-arrow { opacity: 0; pointer-events: none; }
+}

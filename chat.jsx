@@ -5,7 +5,7 @@ const { useEffect, useRef, useState } = React;
    WhatsApp number — change this single constant to point to
    your real business number (international format, no plus).
    ============================================================ */
-const WA_NUMBER = "51902487635";   // número oficial kui
+const WA_NUMBER = "51992915126";   // número oficial kui
 const WA_NAME = "kui";
 const WA_GREETING = "¡Hola! Soy del equipo de kui. ¿En qué te podemos ayudar?";
 

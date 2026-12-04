@@ -229,7 +229,7 @@ function Team() {
    ContactForm — sends message via WhatsApp
    ============================================================ */
 function ContactForm() {
-  const WA_NUMBER = "51902487635";
+  const WA_NUMBER = "51992915126";
   const [state, setState] = useState({
     name: "",
     email: "",
@@ -398,9 +398,9 @@ function Contact() {
                 <span className="contact-channel-label mono">Email</span>
                 <span className="contact-channel-v">edukui.peru@gmail.com</span>
               </a>
-              <a className="contact-channel" href="https://wa.me/51902487635" target="_blank" rel="noreferrer">
+              <a className="contact-channel" href="https://wa.me/51992915126" target="_blank" rel="noreferrer">
                 <span className="contact-channel-label mono">WhatsApp</span>
-                <span className="contact-channel-v">+51 902 487 635</span>
+                <span className="contact-channel-v">+51 992 915 126</span>
               </a>
               <a className="contact-channel" href="https://www.facebook.com/people/KUI/61589326215024/" target="_blank" rel="noreferrer">
                 <span className="contact-channel-label mono">Facebook</span>

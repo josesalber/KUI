@@ -335,7 +335,7 @@ function Nav() {
           <LanguageSwitcher />
           <a
             className="nav-cta"
-            href={"https://wa.me/51902487635?text=" + encodeURIComponent("Hola KUI, quiero empezar gratis.")}
+            href={"https://wa.me/51992915126?text=" + encodeURIComponent("Hola KUI, quiero empezar gratis.")}
             target="_blank"
             rel="noreferrer"
             onClick={() => setMenuOpen(false)}
@@ -358,6 +358,16 @@ function Nav() {
    ============================================================ */
 const HERO_SLIDES = [
   {
+    // Campaña Matrícula 2027: la imagen ya trae el texto, se muestra completa
+    // y todo el slide enlaza a WhatsApp.
+    id: "matricula-2027",
+    banner: true,
+    img: "assets/promo2027.webp",
+    imgSm: "assets/promo2027-sm.webp",
+    alt: "Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios: migración de datos gratis, precio congelado en la renovación y soporte prioritario.",
+    href: "https://wa.me/51992915126?text=" + encodeURIComponent("Hola KUI, quiero la Matrícula 2027 y postular al Programa Colegios Fundadores."),
+  },
+  {
     id: "aula",
     img: "assets/indexaula.png",
     alt: "Estudiantes usando KUI en el aula, con la mascota KUI guiando la clase",
@@ -365,7 +375,7 @@ const HERO_SLIDES = [
     pos: "center 30%",
     title: <>Conectamos <em>esfuerzos,</em><br />Impulsamos el <em>futuro.</em></>,
     text: "Ordena tu institución hoy. Da el paso hacia el futuro.",
-    cta: { label: "Empieza gratis", href: "https://wa.me/51902487635?text=" + encodeURIComponent("Hola KUI, quiero empezar gratis.") },
+    cta: { label: "Empieza gratis", href: "https://wa.me/51992915126?text=" + encodeURIComponent("Hola KUI, quiero empezar gratis.") },
   },
   {
     id: "rocket",
@@ -389,6 +399,8 @@ const HERO_SLIDES = [
   },
 ];
 const HERO_INTERVAL = 6000;
+// SEO: la única h1 es el título del primer slide con texto (el banner no tiene).
+const HERO_H1_INDEX = HERO_SLIDES.findIndex((s) => !s.banner);
 
 function HeroCarousel() {
   const [active, setActive] = useState(0);
@@ -459,9 +471,40 @@ function HeroCarousel() {
       {HERO_SLIDES.map((s, i) => (
         <div
           key={s.id}
-          className={`hc-slide ${i === active ? "is-active" : ""} ${i === prev ? "is-prev" : ""} hc-align-${s.align}`}
+          className={`hc-slide ${i === active ? "is-active" : ""} ${i === prev ? "is-prev" : ""} ${s.banner ? (i === active ? "hc-slide--banner hc-slide--banner-active" : "hc-slide--banner") : `hc-align-${s.align}`}`}
           aria-hidden={i !== active}
         >
+          {s.banner ? (
+            <a
+              className="hc-banner"
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={i === active ? 0 : -1}
+              aria-label="Matrícula 2027 con KUI: quiero mi cupo en el Programa Colegios Fundadores (abre WhatsApp)"
+            >
+              <span className="hc-banner-bg" style={{ backgroundImage: `url(${s.imgSm})` }} aria-hidden="true" />
+              <picture>
+                <source type="image/webp" srcSet={`${s.imgSm} 960w, ${s.img} 1672w`} sizes="100vw" />
+                <img
+                  src="assets/promo2027.jpg"
+                  alt={s.alt}
+                  className="hc-banner-img"
+                  width="1672"
+                  height="941"
+                  decoding="async"
+                  fetchpriority={i === 0 ? "high" : "low"}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </picture>
+              <span className="hc-cta hc-banner-cta" aria-hidden="true">
+                Quiero mi cupo
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </a>
+          ) : (<>
           <img
             src={s.img}
             alt={s.alt}
@@ -476,7 +519,7 @@ function HeroCarousel() {
             <div className="hc-content">
               {/* SEO: una sola h1 por pagina. Solo el primer slide es h1;
                   los demas son h2 con el mismo estilo (.hc-title). */}
-              {i === 0
+              {i === HERO_H1_INDEX
                 ? <h1 className="hc-title">{s.title}</h1>
                 : <h2 className="hc-title">{s.title}</h2>}
               <p className="hc-text">{s.text}</p>
@@ -493,6 +536,7 @@ function HeroCarousel() {
               </a>
             </div>
           </div>
+          </>)}
         </div>
       ))}
 
@@ -953,7 +997,7 @@ function Footer() {
             <ul>
               <li><a href="soporte.html">Soporte técnico</a></li>
               <li><a href="mailto:edukui.peru@gmail.com">edukui.peru@gmail.com</a></li>
-              <li><a href="https://wa.me/51902487635" target="_blank" rel="noreferrer">+51 902 487 635</a></li>
+              <li><a href="https://wa.me/51992915126" target="_blank" rel="noreferrer">+51 992 915 126</a></li>
               <li>Calle Los Naturalistas 104, La Molina, Lima</li>
             </ul>
           </div>
@@ -1007,25 +1051,45 @@ function Footer() {
 }
 
 /* ============================================================
-   PromoModal — "3 meses gratis" (contrato minimo 2 años)
-   Image slot: assets/promo.png (id promo-modal-image)
+   Campaña "Matrícula 2027" + Programa Colegios Fundadores
+   Imagen: assets/promo2027.webp (fuente: promo2027.png)
+   Actualiza FUNDADORES_RESTANTES cuando firme cada colegio.
    ============================================================ */
+const FUNDADORES_TOTAL = 10;
+const FUNDADORES_RESTANTES = 10;
+const PROMO_2027_WA =
+  "https://wa.me/51992915126?text=" +
+  encodeURIComponent("Hola KUI, quiero la Matrícula 2027 y postular al Programa Colegios Fundadores.");
+
+function PromoPicture({ className, eager }) {
+  return (
+    <picture className={className} data-no-translate="true">
+      <source type="image/webp" srcSet="assets/promo2027-sm.webp 960w, assets/promo2027.webp 1672w" sizes="(max-width: 960px) 100vw, 880px" />
+      <img
+        src="assets/promo2027.jpg"
+        width="1672"
+        height="941"
+        alt="Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios."
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
 function PromoModal() {
   const [open, setOpen] = useState(false);
   const closeRef = useRef(null);
-  const whatsapp =
-    "https://wa.me/51902487635?text=" +
-    encodeURIComponent("Hola KUI, quiero aprovechar la promoción de 3 meses gratis.");
 
   useEffect(() => {
-    if (sessionStorage.getItem("kui-promo-seen")) return;
+    if (sessionStorage.getItem("kui-promo-2027-seen")) return;
     const timer = setTimeout(() => setOpen(true), 1400);
     return () => clearTimeout(timer);
   }, []);
 
   const close = useCallback(() => {
     setOpen(false);
-    sessionStorage.setItem("kui-promo-seen", "1");
+    sessionStorage.setItem("kui-promo-2027-seen", "1");
   }, []);
 
   useEffect(() => {
@@ -1044,44 +1108,31 @@ function PromoModal() {
 
   return (
     <div className="promo-overlay" onClick={close} role="dialog" aria-modal="true" aria-labelledby="promo-title">
-      <div className="promo-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="promo-modal promo-modal--banner" onClick={(e) => e.stopPropagation()}>
         <button className="promo-close" onClick={close} aria-label="Cerrar promoción" ref={closeRef}>
           <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </button>
 
-        <div className="promo-visual" data-no-translate="true">
-          <image-slot
-            id="promo-modal-image"
-            src="assets/promo.png?v=3meses"
-            placeholder="Imagen de la promoción"
-            fit="cover"
-            shape="rect"
-            radius="0"
-          ></image-slot>
-          <div className="promo-visual-badge mono">Para instituciones</div>
-        </div>
+        <PromoPicture className="promo-banner" eager />
 
         <div className="promo-body">
-          <div className="promo-tag mono">
-            <span className="promo-tag-dot" aria-hidden="true" />
-            Promoción KUI
-          </div>
-          <h2 className="promo-title" id="promo-title">
-            3 meses<br /><em>gratis</em>.
+          <h2 className="promo-title promo-title--sm" id="promo-title">
+            Matrícula 2027 <em>con KUI</em>.
           </h2>
           <p className="promo-desc">
-            Activa KUI en tu institución y obtén tus <strong>3 primeros meses sin costo</strong>.
+            Activa la matrícula y los pagos en línea antes de marzo. Los <strong>primeros {FUNDADORES_TOTAL} colegios</strong> entran
+            al Programa Colegios Fundadores. Cupos disponibles: <strong>{FUNDADORES_RESTANTES} de {FUNDADORES_TOTAL}</strong>.
           </p>
           <p className="promo-terms">
-            Los 3 meses son parte del primer año de un contrato mínimo de 2 años. Luego, Plan Base desde S/ 300 + IGV al mes.{" "}
-            <a href="terminos.html#plan">Ver condiciones</a>.
+            Implementación en 3 días hábiles sin migración de datos; con migración, de 5 a 10 días hábiles. Contrato mínimo de 2 años
+            con 3 meses gratis. Plan Base desde S/ 300 + IGV al mes.{" "}
+            <a href="terminos.html#fundadores">Ver condiciones</a>.
           </p>
-
           <div className="promo-actions">
-            <a className="btn btn-primary promo-cta" href={whatsapp} target="_blank" rel="noreferrer" onClick={close}>
-              Quiero mis 3 meses gratis
+            <a className="btn btn-primary promo-cta" href={PROMO_2027_WA} target="_blank" rel="noreferrer" onClick={close}>
+              Quiero mi cupo
               <svg className="arr" viewBox="0 0 16 16" fill="none">
                 <path d="M3 13L13 3M13 3H5M13 3V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

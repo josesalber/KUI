@@ -1078,7 +1078,7 @@ function PlansSection() {
   const [openIdx, setOpenIdx] = useState(0);
   const [period, setPeriod] = useState("mes"); // "mes" | "ano"
   const [students, setStudents] = useState(PPC_MIN);
-  const whatsappBase = "https://wa.me/51902487635?text=";
+  const whatsappBase = "https://wa.me/51992915126?text=";
   const visualRef = useRef(null);
 
   const monthly = PPC_BASE + Math.max(0, students - PPC_THRESHOLD); // 270 + 1/alumno sobre 300
