@@ -8255,17 +8255,11 @@ body.has-custom-cursor button { cursor: none !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 72px 0 0;
-  background: #f3e6da;
+  /* Fondo negro a los costados, como los demás slides. El padding inferior
+     deja la imagen por encima del degradado blanco del pie (.hc::after). */
+  padding: 72px 0 150px;
+  background: #0c0a08;
   overflow: hidden;
-}
-.hc-banner-bg {
-  position: absolute;
-  inset: -40px;
-  background: url("assets/promo2027-desktop-1200.webp") center / cover no-repeat;
-  filter: blur(36px) saturate(1.15);
-  transform: scale(1.15);
-  opacity: 1;
 }
 .hc-banner picture { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
 /* Franja superior oscura para que el menú se lea sobre el fondo claro */
@@ -8285,15 +8279,12 @@ body.has-custom-cursor button { cursor: none !important; }
   object-fit: contain;
   object-position: center;
 }
-/* El degradado blanco del pie tapaba la franja de beneficios del banner */
-.hc::after { transition: opacity 0.6s ease; }
-.hc:has(.hc-slide--banner-active)::after { opacity: 0; }
+@media (max-width: 700px) { .hc-banner { padding-bottom: 100px; } }
 
 /* En pantallas verticales se usa el arte 9:16 (mismo corte que el <source> del JSX).
    El arte ya trae su llamada a la acción y todo el slide es un enlace, así que
    no se muestra el botón extra ni las flechas, que tapaban la imagen. */
 .hc-banner-cta { display: none; }
 @media (max-aspect-ratio: 1/1) {
-  .hc-banner-bg { background-image: url("assets/promo2027-mobile-640.webp"); }
   .hc:has(.hc-slide--banner-active) .hc-arrow { opacity: 0; pointer-events: none; }
 }

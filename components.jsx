@@ -483,7 +483,6 @@ function HeroCarousel() {
               tabIndex={i === active ? 0 : -1}
               aria-label="Matrícula 2027 con KUI: quiero mi cupo en el Programa Colegios Fundadores (abre WhatsApp)"
             >
-              <span className="hc-banner-bg" aria-hidden="true" />
               <picture>
                 <source
                   media="(max-aspect-ratio: 1/1)"
