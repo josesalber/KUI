@@ -131,8 +131,9 @@ function getInitialLang() {
     const stored = localStorage.getItem(LS_KEY);
     if (stored && LANGS.find((l) => l.code === stored)) return stored;
   } catch (e) {}
-  const browser = (navigator.language || "es").slice(0, 2).toLowerCase();
-  if (LANGS.find((l) => l.code === browser)) return browser;
+  // Siempre en español salvo que la persona elija otro idioma en el selector.
+  // Antes se tomaba el idioma del navegador y la web salía en inglés a
+  // directores peruanos con Windows o Chrome en inglés.
   return "es";
 }
 

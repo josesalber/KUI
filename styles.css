@@ -8255,9 +8255,7 @@ body.has-custom-cursor button { cursor: none !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Fondo negro a los costados, como los demás slides. El padding inferior
-     deja la imagen por encima del degradado blanco del pie (.hc::after). */
-  padding: 72px 0 150px;
+  padding: 0;
   background: #0c0a08;
   overflow: hidden;
 }
@@ -8272,19 +8270,34 @@ body.has-custom-cursor button { cursor: none !important; }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(20,12,6,0.55) 0%, rgba(20,12,6,0) 100%);
 }
+/* Pantallas de 16:9 o más anchas: la imagen cubre todo el slide, como las
+   fotos de los demás. object-position a la derecha para que el texto del arte
+   quede completo si se recorta. */
 .hc-banner-img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: 75% center;
 }
-@media (max-width: 700px) { .hc-banner { padding-bottom: 100px; } }
+/* Degradado del pie más corto en este caso: el de 180 px tapaba la franja
+   "Sé parte de los primeros 10" del arte. */
+@media (min-aspect-ratio: 16/9) {
+  .hc:has(.hc-slide--banner-active)::after { height: 56px; }
+}
+/* Pantallas horizontales menos anchas (16:10, 4:3): recortar cortaría el
+   texto. La imagen va a todo el ancho, pegada arriba, y el espacio de abajo
+   queda bajo el degradado blanco normal del pie. */
+@media (max-aspect-ratio: 16/9) and (min-aspect-ratio: 1/1) {
+  .hc-banner-img { object-fit: contain; object-position: center top; }
+}
 
 /* En pantallas verticales se usa el arte 9:16 (mismo corte que el <source> del JSX).
    El arte ya trae su llamada a la acción y todo el slide es un enlace, así que
    no se muestra el botón extra ni las flechas, que tapaban la imagen. */
 .hc-banner-cta { display: none; }
 @media (max-aspect-ratio: 1/1) {
+  .hc-banner { padding-top: 72px; }
+  .hc-banner-img { object-fit: contain; object-position: center; }
   .hc:has(.hc-slide--banner-active) .hc-arrow { opacity: 0; pointer-events: none; }
 }
