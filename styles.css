@@ -8234,7 +8234,7 @@ body.has-custom-cursor button { cursor: none !important; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 1774 / 887;
   object-fit: cover;
 }
 .promo-title--sm { font-size: clamp(26px, 4vw, 34px); margin-bottom: 10px; }
@@ -8262,8 +8262,7 @@ body.has-custom-cursor button { cursor: none !important; }
 .hc-banner-bg {
   position: absolute;
   inset: -40px;
-  background-size: cover;
-  background-position: center;
+  background: url("assets/promo2027-desktop-1200.webp") center / cover no-repeat;
   filter: blur(36px) saturate(1.15);
   transform: scale(1.15);
   opacity: 1;
@@ -8290,11 +8289,11 @@ body.has-custom-cursor button { cursor: none !important; }
 .hc::after { transition: opacity 0.6s ease; }
 .hc:has(.hc-slide--banner-active)::after { opacity: 0; }
 
-/* Botón visible del banner solo en pantallas verticales, donde sobra espacio */
+/* En pantallas verticales se usa el arte 9:16 (mismo corte que el <source> del JSX).
+   El arte ya trae su llamada a la acción y todo el slide es un enlace, así que
+   no se muestra el botón extra ni las flechas, que tapaban la imagen. */
 .hc-banner-cta { display: none; }
 @media (max-aspect-ratio: 1/1) {
-  .hc-banner { flex-direction: column; gap: 28px; }
-  .hc-banner picture { height: auto; }
-  .hc-banner-cta { display: inline-flex; position: relative; z-index: 2; }
+  .hc-banner-bg { background-image: url("assets/promo2027-mobile-640.webp"); }
   .hc:has(.hc-slide--banner-active) .hc-arrow { opacity: 0; pointer-events: none; }
 }

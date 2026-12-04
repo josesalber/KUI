@@ -359,12 +359,12 @@ function Nav() {
 const HERO_SLIDES = [
   {
     // Campaña Matrícula 2027: la imagen ya trae el texto, se muestra completa
-    // y todo el slide enlaza a WhatsApp.
+    // y todo el slide enlaza a WhatsApp. Dos artes: horizontal 2:1 (desktop)
+    // y vertical 9:16 (pantallas verticales). Fuentes: promo2027-desktop.png
+    // y promo2027-mobile.png.
     id: "matricula-2027",
     banner: true,
-    img: "assets/promo2027.webp",
-    imgSm: "assets/promo2027-sm.webp",
-    alt: "Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios: migración de datos gratis, precio congelado en la renovación y soporte prioritario.",
+    alt: "Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios: 1 mes gratis adicional, precio congelado en la renovación y soporte prioritario.",
     href: "https://wa.me/51992915126?text=" + encodeURIComponent("Hola KUI, quiero la Matrícula 2027 y postular al Programa Colegios Fundadores."),
   },
   {
@@ -483,15 +483,27 @@ function HeroCarousel() {
               tabIndex={i === active ? 0 : -1}
               aria-label="Matrícula 2027 con KUI: quiero mi cupo en el Programa Colegios Fundadores (abre WhatsApp)"
             >
-              <span className="hc-banner-bg" style={{ backgroundImage: `url(${s.imgSm})` }} aria-hidden="true" />
+              <span className="hc-banner-bg" aria-hidden="true" />
               <picture>
-                <source type="image/webp" srcSet={`${s.imgSm} 960w, ${s.img} 1672w`} sizes="100vw" />
+                <source
+                  media="(max-aspect-ratio: 1/1)"
+                  type="image/webp"
+                  srcSet="assets/promo2027-mobile-640.webp 640w, assets/promo2027-mobile.webp 941w"
+                  sizes="100vw"
+                  width="941"
+                  height="1672"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="assets/promo2027-desktop-1200.webp 1200w, assets/promo2027-desktop.webp 1774w"
+                  sizes="100vw"
+                />
                 <img
-                  src="assets/promo2027.jpg"
+                  src="assets/promo2027-desktop.jpg"
                   alt={s.alt}
                   className="hc-banner-img"
-                  width="1672"
-                  height="941"
+                  width="1774"
+                  height="887"
                   decoding="async"
                   fetchpriority={i === 0 ? "high" : "low"}
                   loading={i === 0 ? "eager" : "lazy"}
@@ -1052,7 +1064,8 @@ function Footer() {
 
 /* ============================================================
    Campaña "Matrícula 2027" + Programa Colegios Fundadores
-   Imagen: assets/promo2027.webp (fuente: promo2027.png)
+   Imágenes: assets/promo2027-desktop.webp y promo2027-mobile.webp
+   (fuentes: promo2027-desktop.png y promo2027-mobile.png)
    Actualiza FUNDADORES_RESTANTES cuando firme cada colegio.
    ============================================================ */
 const FUNDADORES_TOTAL = 10;
@@ -1064,11 +1077,11 @@ const PROMO_2027_WA =
 function PromoPicture({ className, eager }) {
   return (
     <picture className={className} data-no-translate="true">
-      <source type="image/webp" srcSet="assets/promo2027-sm.webp 960w, assets/promo2027.webp 1672w" sizes="(max-width: 960px) 100vw, 880px" />
+      <source type="image/webp" srcSet="assets/promo2027-desktop-1200.webp 1200w, assets/promo2027-desktop.webp 1774w" sizes="(max-width: 760px) 100vw, 760px" />
       <img
-        src="assets/promo2027.jpg"
-        width="1672"
-        height="941"
+        src="assets/promo2027-desktop.jpg"
+        width="1774"
+        height="887"
         alt="Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios."
         loading={eager ? "eager" : "lazy"}
         decoding="async"
