@@ -364,7 +364,7 @@ const HERO_SLIDES = [
     // y promo2027-mobile.png.
     id: "matricula-2027",
     banner: true,
-    alt: "Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios: 1 mes gratis adicional, precio congelado en la renovación y soporte prioritario.",
+    alt: "Matrícula 2027 con KUI: matrícula y pagos en línea antes de marzo. Programa Colegios Fundadores para los primeros 10 colegios: precio congelado en la renovación, 10 % de descuento el segundo año, plan base hasta 350 alumnos y soporte prioritario.",
     href: "https://wa.me/51992915126?text=" + encodeURIComponent("Hola KUI, quiero la Matrícula 2027 y postular al Programa Colegios Fundadores."),
   },
   {
