@@ -7717,116 +7717,43 @@ body.has-custom-cursor button { cursor: none !important; }
   font-weight: 600;
 }
 
-/* Credentials */
-.demo-creds { margin-top: 72px; }
-.demo-creds-head { text-align: center; margin-bottom: 36px; }
-.demo-creds-title {
+/* Contacto para pedir la demo */
+.demo-contact {
+  max-width: 680px;
+  margin: 64px auto 0;
+  padding: 36px 28px;
+  text-align: center;
+  border-radius: 22px;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-top: 3px solid var(--orange);
+  box-shadow: 0 14px 40px rgba(12,10,8,0.08);
+}
+.demo-contact-title {
   font-family: var(--font-display);
   font-size: clamp(24px, 4vw, 32px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
-.demo-creds-sub { font-size: 15px; color: var(--muted); margin: 0; }
-.demo-creds-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-.cred-card {
-  padding: 22px;
-  border-radius: 18px;
-  background: var(--bg);
-  border: 1px solid var(--line-soft);
-  box-shadow: 0 4px 20px rgba(12,10,8,0.04);
-  border-top: 3px solid var(--cred-accent);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.cred-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 40px rgba(12,10,8,0.1);
-}
-.cred-card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.cred-avatar {
+.demo-contact-sub { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0 auto 22px; max-width: 460px; }
+.demo-contact-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--cred-accent) 14%, transparent);
-  color: var(--cred-accent);
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.cred-role {
-  font-family: var(--font-display);
-  font-size: 17px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #1faf54;
+  color: #fff;
   font-weight: 600;
-  color: var(--ink);
-  margin: 0;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
 }
-.cred-field { margin-top: 10px; }
-.cred-field-label {
-  display: block;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-.cred-field-value {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--ink) 3%, transparent);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  color: var(--ink);
-  text-align: left;
-  transition: border-color 0.2s, background 0.2s;
-}
-.cred-field-value:hover { border-color: var(--cred-accent); }
-.cred-field-value:focus-visible { outline: 2px solid var(--cred-accent); outline-offset: 2px; }
-.cred-field-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cred-copy {
-  display: inline-flex;
-  flex-shrink: 0;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.cred-field-value:hover .cred-copy { color: var(--cred-accent); }
-.cred-copy.is-copied { color: #28c840; }
-.demo-creds-note {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 28px 0 0;
-}
+.demo-contact-btn:hover { background: #178f43; transform: translateY(-2px); }
+.demo-contact-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.demo-contact-note { font-size: 12px; color: var(--muted); margin: 18px 0 0; }
 
-@media (max-width: 900px) {
-  .demo-creds-grid { grid-template-columns: repeat(2, 1fr); }
-}
 @media (max-width: 720px) {
   .demo-hero.is-page-top { padding-top: 120px; }
   .demo-window-url { font-size: 11px; padding: 6px 10px; }
@@ -7835,12 +7762,11 @@ body.has-custom-cursor button { cursor: none !important; }
   .demo-window-play { width: 52px; height: 52px; }
 }
 @media (max-width: 560px) {
-  .demo-creds-grid { grid-template-columns: 1fr; }
   .demo-window-open { padding: 8px 10px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .demo-badge-dot { animation: none; }
-  .cred-card:hover, .demo-window-open:hover { transform: none; }
+  .demo-contact-btn:hover, .demo-window-open:hover { transform: none; }
 }
 
 /* ── Promo modal ── */

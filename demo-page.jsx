@@ -1,65 +1,15 @@
 /* global React, Reveal */
-const { useState: useDemoState, useRef: useDemoRef } = React;
 
 /* ============================================================
-   PruebaKui — live demo page
-   - Browser-window mockup with a platform screenshot (image-slot
-     id="demo-platform", file assets/demo-platform.png)
-   - "Abrir demo" opens the live app in a new tab
-   - Mock credentials per role (edit CREDENTIALS with the real ones)
+   PruebaKui — página de demo
+   - Ventana de navegador con una captura de la plataforma
+     (image-slot id="demo-platform", assets/demo-platform.png)
+   - No se publican accesos: la persona pide su demo por WhatsApp
    ============================================================ */
 
-const DEMO_URL = "https://colegioawa.vercel.app/login";
-
-const CREDENTIALS = [
-  { role: "Administrador", color: "#DD0031", user: "awa@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Director", color: "#6DB33F", user: "mariobros@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Docente", color: "#646CFF", user: "jirafales@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Estudiante", color: "#3ECF8E", user: "embape@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Padre de familia", color: "#ee5a1f", user: "lucas@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Enfermería", color: "#DD0031", user: "joy@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-  { role: "Almacen  ", color: "#1c75b1", user: "ralf@gmail.com", pass: "Tmp@4ad50bb42d7e" },
-
-];
-
-function CopyField({ label, value }) {
-  const [copied, setCopied] = useDemoState(false);
-  const timer = useDemoRef(null);
-
-  const copy = () => {
-    const done = () => {
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1600);
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).then(done).catch(done);
-    } else {
-      done();
-    }
-  };
-
-  return (
-    <div className="cred-field">
-      <span className="cred-field-label mono">{label}</span>
-      <button className="cred-field-value" onClick={copy} title="Copiar" type="button">
-        <span className="cred-field-text">{value}</span>
-        <span className={`cred-copy ${copied ? "is-copied" : ""}`} aria-hidden="true">
-          {copied ? (
-            <svg viewBox="0 0 20 20" fill="none" width="15" height="15">
-              <path d="M4.5 10.5l3.2 3.2L15.5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 20 20" fill="none" width="15" height="15">
-              <rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M4 13V5a1 1 0 011-1h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          )}
-        </span>
-      </button>
-    </div>
-  );
-}
+const DEMO_WHATSAPP =
+  "https://wa.me/51992915126?text=" +
+  encodeURIComponent("Hola KUI, quiero una demo de la plataforma para mi institución.");
 
 function PruebaKui() {
   return (
@@ -75,8 +25,8 @@ function PruebaKui() {
               Prueba <em>KUI</em><br />sin instalar nada.
             </h1>
             <p className="demo-desc">
-              Explora la plataforma real con datos de ejemplo. Ingresa con cualquiera
-              de los roles y navega como lo haría tu institución.
+              Conoce la plataforma real con datos de ejemplo. Escríbenos y te
+              mostramos cómo funcionaría en tu institución.
             </p>
           </Reveal>
 
@@ -95,14 +45,14 @@ function PruebaKui() {
                 </svg>
                 colegiokui.com
               </div>
-              <a className="demo-window-open" href={DEMO_URL} target="_blank" rel="noreferrer">
-                Abrir demo
+              <a className="demo-window-open" href={DEMO_WHATSAPP} target="_blank" rel="noreferrer">
+                Pedir demo
                 <svg viewBox="0 0 16 16" fill="none" width="13" height="13">
                   <path d="M6 3h7v7M13 3L5 11M4 6v7h7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
             </div>
-            <a className="demo-window-screen" href={DEMO_URL} target="_blank" rel="noreferrer" data-no-translate="true" aria-label="Abrir demo en una pestaña nueva">
+            <a className="demo-window-screen" href={DEMO_WHATSAPP} target="_blank" rel="noreferrer" data-no-translate="true" aria-label="Pedir una demo por WhatsApp">
               <image-slot
                 id="demo-platform"
                 src="assets/demo-platform.png"
@@ -119,33 +69,23 @@ function PruebaKui() {
                     <path d="M4 8v9a2 2 0 002 2h9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <span className="demo-window-overlay-txt">Abrir demo en vivo</span>
+                <span className="demo-window-overlay-txt">Pedir demo por WhatsApp</span>
               </span>
             </a>
           </Reveal>
 
-          {/* Credentials */}
-          <div className="demo-creds">
-            <Reveal className="demo-creds-head">
-              <h2 className="demo-creds-title">Credenciales de prueba</h2>
-              <p className="demo-creds-sub">Usa cualquiera de estos accesos para entrar a la demo.</p>
-            </Reveal>
-            <div className="demo-creds-grid">
-              {CREDENTIALS.map((c) => (
-                <Reveal key={c.role} className="cred-card" style={{ "--cred-accent": c.color }}>
-                  <div className="cred-card-top">
-                    <span className="cred-avatar" aria-hidden="true">{c.role.charAt(0)}</span>
-                    <h3 className="cred-role">{c.role}</h3>
-                  </div>
-                  <CopyField label="Usuario" value={c.user} />
-                  <CopyField label="Contraseña" value={c.pass} />
-                </Reveal>
-              ))}
-            </div>
-            <p className="demo-creds-note mono">
-              Datos de ejemplo · la información se reinicia periódicamente.
+          {/* Contacto */}
+          <Reveal className="demo-contact">
+            <h2 className="demo-contact-title">Pide tu demo gratis</h2>
+            <p className="demo-contact-sub">
+              Escríbenos por WhatsApp. En 20 minutos te mostramos la plataforma
+              con los roles de tu institución.
             </p>
-          </div>
+            <a className="demo-contact-btn" href={DEMO_WHATSAPP} target="_blank" rel="noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <p className="demo-contact-note mono">992 915 126 · lunes a viernes, de 8:00 a 18:00</p>
+          </Reveal>
         </div>
       </section>
     </main>
