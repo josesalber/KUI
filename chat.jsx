@@ -124,6 +124,22 @@ function ChatWidget() {
         <span className="wa-fab-label">{open ? "Cerrar" : "¿Hablamos?"}</span>
       </button>
 
+      {/* Soporte de la plataforma: lleva al formulario de tickets */}
+      <a
+        className={`sup-fab ${open ? "is-hidden" : ""}`}
+        href="soporte.html"
+        aria-label="Soporte de la plataforma: abrir un ticket"
+        title="Soporte de la plataforma"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 14v-2a8 8 0 0116 0v2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="2.5" y="13" width="4.5" height="6.5" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <rect x="17" y="13" width="4.5" height="6.5" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M19.5 19.5c0 1.4-1.6 2.5-4 2.5h-2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+        <span className="sup-fab-label">Soporte</span>
+      </a>
+
       {/* Chat panel */}
       <div className={`wa-panel ${open ? "is-open" : ""}`} role="dialog" aria-hidden={!open}>
         <div className="wa-head">
