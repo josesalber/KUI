@@ -8145,6 +8145,7 @@ body.has-custom-cursor button { cursor: none !important; }
 .kw-vp-chip { width: 34px; height: 34px; border-radius: 50%; }
 .kw-vp-chip svg { width: 17px; height: 17px; }
 .kw-vp-mute { top: 12px; left: 12px; }
+.kw-vp button.kw-vp-mute.is-muted { width: auto; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .kw-vp-full { bottom: 16px; right: 12px; }
 .kw-vp-time { top: 12px; right: 12px; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
 .kw-vp-label { left: 14px; bottom: 16px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; pointer-events: none; }

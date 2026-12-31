@@ -1355,12 +1355,28 @@ function DemoVideo({ src, poster, label }) {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const userPaused = useRef(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
+  // Arranca solo al verse en pantalla (sin sonido: los navegadores no permiten otra cosa)
+  // y se detiene al salir. Si la persona lo pauso, no se reanuda solo.
+  useEffect(() => {
+    const v = videoRef.current;
+    v.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) v.pause();
+      else if (!userPaused.current && !v.ended) v.play().catch(() => {});
+    }, { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
   const toggle = () => {
     const v = videoRef.current;
+    userPaused.current = !v.paused;
     if (v.paused) v.play(); else v.pause();
   };
   const seek = (e) => {
@@ -1384,6 +1400,8 @@ function DemoVideo({ src, poster, label }) {
         src={src}
         poster={poster}
         playsInline
+        muted
+        loop={muted}
         preload="none"
         onClick={toggle}
         onPlay={() => { setPlaying(true); setStarted(true); setEnded(false); }}
@@ -1396,8 +1414,9 @@ function DemoVideo({ src, poster, label }) {
       <button type="button" className="kw-vp-play kw-vp-fade" onClick={toggle} aria-label={ended ? "Ver de nuevo" : playing ? "Pausar" : "Reproducir"}>
         <VpIcon name={action} />
       </button>
-      <button type="button" className="kw-vp-chip kw-vp-mute kw-vp-fade" onClick={() => { videoRef.current.muted = !muted; }} aria-label={muted ? "Activar sonido" : "Silenciar"}>
+      <button type="button" className={`kw-vp-chip kw-vp-mute ${muted ? "is-muted" : "kw-vp-fade"}`} onClick={() => { videoRef.current.muted = !muted; }} aria-label={muted ? "Activar sonido" : "Silenciar"}>
         <VpIcon name={muted ? "muted" : "sound"} />
+        {muted && <span>Activar sonido</span>}
       </button>
       {!started && <span className="kw-vp-label">{label}</span>}
       {started && (
