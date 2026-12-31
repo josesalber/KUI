@@ -8086,19 +8086,47 @@ body.has-custom-cursor button { cursor: none !important; }
 
 /* ── "Que hacemos": modulos en orbita alrededor del logo ── */
 .kw-do { background: #ffffff; }
+.kw-do-title { text-align: center; margin-bottom: 48px; }
 .kw-do-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 56px;
-  align-items: center;
+  align-items: start;
+}
+.kw-do-col { text-align: center; }
+.kw-do-sub {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+  margin: 0 0 18px;
+}
+.kw-do-col p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 520px;
+  margin: 16px auto 0;
+  text-wrap: pretty;
+}
+.kw-do-col .kw-do-sub + p { margin-top: 0; }
+.kw-do-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: var(--orange);
+  box-shadow: 0 22px 48px rgba(12, 10, 8, 0.16);
 }
 .kw-orbit {
-  --size: 540px;
-  --orb: 124px;
+  --size: 480px;
+  --orb: 114px;
   position: relative;
   width: var(--size);
   height: var(--size);
-  margin: 0 auto;
+  margin: 24px auto 0;
+  text-align: center;
 }
 .kw-orbit::before {
   content: "";

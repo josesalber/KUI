@@ -1341,22 +1341,32 @@ function QueHacemosSection() {
   return (
     <section className="section kw-do" id="que-hacemos" ref={rootRef}>
       <div className="container">
+        <Reveal>
+          <h2 className="kw-about-title kw-do-title">
+            Todo tu colegio, en <em>un solo sistema</em>.
+          </h2>
+        </Reveal>
         <Reveal className="kw-do-grid">
-          <div className="kw-about-copy">
-            <div className="tag">— ¿qué hacemos?</div>
-            <h2 className="kw-about-title">
-              Todo tu colegio, en <em>un solo sistema</em>.
-            </h2>
+          <div className="kw-do-col">
+            <h3 className="kw-do-sub">¿Cómo funciona KUI?</h3>
+            <video
+              className="kw-do-video"
+              src="assets/video/kui-demo-web.mp4"
+              poster="assets/video/kui-demo-poster.jpg"
+              controls
+              playsInline
+              preload="none"
+            />
+            <p>Míralo en un minuto: de la matrícula al día a día del colegio.</p>
+          </div>
+
+          <div className="kw-do-col">
+            <h3 className="kw-do-sub">¿Qué hacemos?</h3>
             <p>
               Creamos tecnología para instituciones educativas: un sistema de
               gestión (ERP) que ordena el trabajo administrativo y pedagógico,
               desde la matrícula hasta las notas.
             </p>
-            <p>
-              Menos papeles y hojas sueltas, y más tiempo para enseñar y
-              atender a las familias.
-            </p>
-          </div>
 
           <div className="kw-orbit">
             <div className="kw-orbit-core">
@@ -1377,6 +1387,7 @@ function QueHacemosSection() {
                 </li>
               ))}
             </ul>
+          </div>
           </div>
         </Reveal>
       </div>
