@@ -8111,14 +8111,50 @@ body.has-custom-cursor button { cursor: none !important; }
   text-wrap: pretty;
 }
 .kw-do-col .kw-do-sub + p { margin-top: 0; }
-.kw-do-video {
-  display: block;
-  width: 100%;
+.kw-vp {
+  position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  background: var(--orange);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-2);
   box-shadow: 0 22px 48px rgba(12, 10, 8, 0.16);
 }
+.kw-vp video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.kw-vp:fullscreen { border-radius: 0; background: #000; }
+.kw-vp button { appearance: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+.kw-vp-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(12, 10, 8, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.55);
+}
+.kw-vp-play:hover { background: var(--orange-deep); }
+.kw-vp-play svg { width: 24px; height: 24px; }
+.kw-vp-chip, .kw-vp-time, .kw-vp-label {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  backdrop-filter: blur(6px);
+}
+.kw-vp-chip { width: 34px; height: 34px; border-radius: 50%; }
+.kw-vp-chip svg { width: 17px; height: 17px; }
+.kw-vp-mute { top: 12px; left: 12px; }
+.kw-vp-full { bottom: 16px; right: 12px; }
+.kw-vp-time { top: 12px; right: 12px; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.kw-vp-label { left: 14px; bottom: 16px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; pointer-events: none; }
+.kw-vp-fade { transition: opacity 0.3s ease; }
+.kw-vp.is-playing .kw-vp-fade { opacity: 0; }
+.kw-vp.is-playing:hover .kw-vp-fade,
+.kw-vp.is-playing .kw-vp-fade:focus-visible { opacity: 1; }
+.kw-vp-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255, 255, 255, 0.86); }
+.kw-vp-bar > div { height: 100%; background: var(--orange); }
+.kw-vp-bar input { position: absolute; left: 0; bottom: 0; width: 100%; height: 16px; margin: 0; opacity: 0; cursor: pointer; }
 .kw-orbit {
   --size: 480px;
   --orb: 114px;

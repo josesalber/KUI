@@ -1334,6 +1334,88 @@ const ORBIT_MODULES = [
   { title: "Horarios", icon: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></> },
 ];
 
+/* ── DemoVideo — mismo diseno que video-player-01 (shadcn studio), sin Tailwind ── */
+const VP_ICONS = {
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  pause: <path d="M7 5v14M17 5v14" />,
+  replay: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />,
+  sound: <path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" />,
+  muted: <path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6" />,
+  full: <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />,
+};
+const VpIcon = ({ name }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {VP_ICONS[name]}
+  </svg>
+);
+
+function DemoVideo({ src, poster, label }) {
+  const boxRef = useRef(null);
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const toggle = () => {
+    const v = videoRef.current;
+    if (v.paused) v.play(); else v.pause();
+  };
+  const seek = (e) => {
+    const v = videoRef.current;
+    if (v.duration) v.currentTime = (Number(e.target.value) / 100) * v.duration;
+  };
+  const fullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (boxRef.current.requestFullscreen) boxRef.current.requestFullscreen();
+    else videoRef.current.webkitEnterFullscreen(); // iPhone
+  };
+
+  const progress = duration ? (time / duration) * 100 : 0;
+  const left = Math.max(0, Math.ceil(duration - time));
+  const action = ended ? "replay" : playing ? "pause" : "play";
+
+  return (
+    <div ref={boxRef} className={`kw-vp ${playing ? "is-playing" : ""}`} data-no-translate="true">
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        playsInline
+        preload="none"
+        onClick={toggle}
+        onPlay={() => { setPlaying(true); setStarted(true); setEnded(false); }}
+        onPause={() => setPlaying(false)}
+        onEnded={() => { setPlaying(false); setEnded(true); }}
+        onTimeUpdate={(e) => setTime(e.target.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.target.duration)}
+        onVolumeChange={(e) => setMuted(e.target.muted)}
+      />
+      <button type="button" className="kw-vp-play kw-vp-fade" onClick={toggle} aria-label={ended ? "Ver de nuevo" : playing ? "Pausar" : "Reproducir"}>
+        <VpIcon name={action} />
+      </button>
+      <button type="button" className="kw-vp-chip kw-vp-mute kw-vp-fade" onClick={() => { videoRef.current.muted = !muted; }} aria-label={muted ? "Activar sonido" : "Silenciar"}>
+        <VpIcon name={muted ? "muted" : "sound"} />
+      </button>
+      {!started && <span className="kw-vp-label">{label}</span>}
+      {started && (
+        <>
+          <span className="kw-vp-time">-{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>
+          <button type="button" className="kw-vp-chip kw-vp-full kw-vp-fade" onClick={fullscreen} aria-label="Pantalla completa">
+            <VpIcon name="full" />
+          </button>
+        </>
+      )}
+      <div className="kw-vp-bar">
+        <div style={{ width: `${progress}%` }} />
+        <input type="range" min="0" max="100" step="0.1" value={progress} onChange={seek} aria-label="Avance del video" />
+      </div>
+    </div>
+  );
+}
+
 function QueHacemosSection() {
   const rootRef = useRef(null);
   useMagneticOrbs(rootRef);
@@ -1349,13 +1431,10 @@ function QueHacemosSection() {
         <Reveal className="kw-do-grid">
           <div className="kw-do-col">
             <h3 className="kw-do-sub">¿Cómo funciona KUI?</h3>
-            <video
-              className="kw-do-video"
+            <DemoVideo
               src="assets/video/kui-demo-web.mp4"
               poster="assets/video/kui-demo-poster.jpg"
-              controls
-              playsInline
-              preload="none"
+              label="Demo · 1 minuto"
             />
             <p>Míralo en un minuto: de la matrícula al día a día del colegio.</p>
           </div>
