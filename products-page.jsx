@@ -1493,6 +1493,73 @@ function QueHacemosSection() {
   );
 }
 
+/* ── Preguntas frecuentes — acordeón debajo de "Todo tu colegio, en un
+   solo sistema". Reutiliza los estilos .faq-* (apertura suave). */
+const KUI_FAQS = [
+  {
+    q: "¿Cómo contrato el servicio?",
+    a: "Escríbenos por WhatsApp y pide tu demo gratis. Te mostramos la plataforma con los roles de tu institución, firmamos el contrato (2 años) y empezamos la implementación: 3 días hábiles sin migración de datos, o de 5 a 10 con migración. Los 3 primeros meses son gratis.",
+  },
+  {
+    q: "¿Qué métodos de pago aceptan?",
+    a: "La mensualidad de KUI se paga por transferencia bancaria o depósito en la cuenta que figura en el contrato. Para las pensiones de tus familias, KUI integra Culqi: pagan en línea con tarjeta o Yape y tu colegio recibe el dinero de forma segura.",
+  },
+  {
+    q: "¿Cómo gestiono mi servicio de facturación electrónica?",
+    a: "Es opcional. Si quieres emitir comprobantes desde KUI, tu colegio contrata Nubefact y lo activa en la implementación o después, desde la plataforma. Si prefieres, lo configuramos nosotros sin costo adicional. Por tu mensualidad, KUI te emite el comprobante electrónico dentro de los 5 primeros días hábiles de cada mes.",
+  },
+  {
+    q: "¿Quiénes usan nuestro servicio?",
+    a: "Colegios, institutos y academias del Perú. Cada persona entra con su propio rol: administración, profesores, estudiantes, padres de familia y enfermería. Cada uno ve solo lo que le corresponde.",
+  },
+  {
+    q: "¿Cuáles son las características más importantes de KUI?",
+    a: "Matrícula en línea, asistencia con QR o DNI, notas y libretas, pagos de pensiones en línea, comunicación con los padres y horarios. Todo en una sola plataforma, que funciona en web y en el celular.",
+  },
+  {
+    q: "¿Por qué usar KUI?",
+    a: "Porque reúne todo el trabajo del colegio en un solo sistema y con un precio claro: S/ 300 + IGV al mes hasta 300 alumnos, con 3 meses gratis. Además te acompañamos con configuración, capacitación y soporte, y la plataforma mejora constantemente.",
+  },
+];
+
+function PreguntasKuiSection() {
+  const [openIdx, setOpenIdx] = useState(0);
+  return (
+    <section className="section faq kw-faq" id="preguntas">
+      <div className="container">
+        <Reveal>
+          <h2 className="kw-about-title kw-do-title">
+            Preguntas <em>frecuentes</em>.
+          </h2>
+        </Reveal>
+        <Reveal className="faq-list" stagger>
+          {KUI_FAQS.map((f, i) => (
+            <div className={`faq-item ${openIdx === i ? "is-open" : ""}`} key={f.q}>
+              <button
+                type="button"
+                className="faq-q"
+                onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
+                aria-expanded={openIdx === i}
+              >
+                <span className="faq-num mono">0{i + 1}</span>
+                <span className="faq-q-text">{f.q}</span>
+                <span className="faq-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div className="faq-a-wrap">
+                <p className="faq-a">{f.a}</p>
+              </div>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ── QueEsKuiSection — "¿Qué es KUIWEB?" + "¿Por qué elegir
    nuestros sistemas?" con texto a un lado y el Carousel (Bencho)
    al otro. El Carousel vive en carousel.jsx (window.Carousel). */
@@ -1551,6 +1618,7 @@ function ProductsPageFull({ showPlans = false } = {}) {
       ) : (
         <>
           <QueHacemosSection />
+          <PreguntasKuiSection />
           <QueEsKuiSection />
           <RoleShowcaseSection />
           <ImplementationSection />
