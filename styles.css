@@ -8084,6 +8084,92 @@ body.has-custom-cursor button { cursor: none !important; }
   }
 }
 
+/* ── "Que hacemos": modulos en orbita alrededor del logo ── */
+.kw-do { background: #ffffff; }
+.kw-do-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.kw-orbit {
+  --size: 540px;
+  --orb: 124px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin: 0 auto;
+}
+.kw-orbit::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--orb) / 2);
+  border-radius: 50%;
+  border: 2px dashed rgba(238, 90, 31, 0.4);
+}
+.kw-orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow: 0 0 0 12px var(--orange-soft), 0 20px 44px rgba(238, 90, 31, 0.22);
+}
+.kw-orbit-core img { width: 76%; height: auto; }
+.kw-orbit-list { list-style: none; margin: 0; padding: 0; }
+.kw-orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orb);
+  height: var(--orb);
+  margin: calc(var(--orb) / -2) 0 0 calc(var(--orb) / -2);
+  /* gira hasta su angulo, sale hasta el borde del circulo y vuelve a quedar derecho */
+  transform: rotate(var(--angle)) translateY(calc((var(--orb) - var(--size)) / 2)) rotate(calc(-1 * var(--angle)));
+}
+.kw-orbit-orb { padding: 0; cursor: default; }
+.kw-orbit-orb .role-orb-ring {
+  width: var(--orb);
+  height: var(--orb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid rgba(238, 90, 31, 0.22);
+  color: var(--orange);
+}
+.kw-orbit-orb svg { width: 30px; height: 30px; }
+.kw-orbit-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.kw-orbit-hint {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange-deep);
+}
+@media (max-width: 1100px) {
+  .kw-do-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 600px) {
+  .kw-orbit { --size: min(88vw, 420px); --orb: calc(var(--size) * 0.27); }
+  .kw-orbit-orb svg { width: 22px; height: 22px; }
+  .kw-orbit-name { font-size: clamp(10px, 2.9vw, 13px); }
+  .kw-orbit-hint { font-size: 8px; }
+}
+
 /* ── Seccion "Que es KUIWEB" (texto + carousel) ── */
 .kw-about { background: #ffffff; }
 .kw-about-grid {

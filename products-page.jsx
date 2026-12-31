@@ -533,14 +533,8 @@ function RoleDevice({ card }) {
   );
 }
 
-function RoleShowcaseSection() {
-  const [active, setActive] = useState(-1); // -1 = ningun rol desplegado
-  const rootRef = useRef(null);
-  const panelRef = useRef(null);
-  const card = active >= 0 ? ROLE_CARDS[active] : null;
-
-  const toggle = (i) => setActive((cur) => (cur === i ? -1 : i));
-
+/* Circulos flotantes (.role-orb): entrada al hacer scroll y efecto magnetico. */
+function useMagneticOrbs(rootRef) {
   // Entrada + efecto magnetico de los orbes (GSAP, sin framer-motion).
   // Replica MagneticSelect (pull / bounce / give): el anillo persigue el
   // cursor y vuelve con rebote elastico al salir.
@@ -586,6 +580,17 @@ function RoleShowcaseSection() {
 
     return () => { cleanups.forEach((fn) => fn()); ctx.revert(); };
   }, []);
+}
+
+function RoleShowcaseSection() {
+  const [active, setActive] = useState(-1); // -1 = ningun rol desplegado
+  const rootRef = useRef(null);
+  const panelRef = useRef(null);
+  const card = active >= 0 ? ROLE_CARDS[active] : null;
+
+  const toggle = (i) => setActive((cur) => (cur === i ? -1 : i));
+
+  useMagneticOrbs(rootRef);
 
   // Reveal de las imagenes del rol seleccionado (sin div blanco)
   useEffect(() => {
@@ -1319,6 +1324,66 @@ function ProductsCTA() {
   );
 }
 
+/* ── QueHacemosSection — modulos girando alrededor del logo ── */
+const ORBIT_MODULES = [
+  { title: "Matrícula", icon: <><rect x="4" y="5" width="16" height="16" rx="3" /><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4" /></> },
+  { title: "Asistencia", hint: "QR o DNI", icon: <><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /></> },
+  { title: "Notas", icon: <><rect x="5" y="4" width="14" height="17" rx="3" /><path d="M9 4V3h6v1M9 11h6M9 15h4" /></> },
+  { title: "Pagos", hint: "en línea", icon: <><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18M7 15h4" /></> },
+  { title: "Comunicación", hint: "con padres", icon: <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /> },
+  { title: "Horarios", icon: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></> },
+];
+
+function QueHacemosSection() {
+  const rootRef = useRef(null);
+  useMagneticOrbs(rootRef);
+
+  return (
+    <section className="section kw-do" id="que-hacemos" ref={rootRef}>
+      <div className="container">
+        <Reveal className="kw-do-grid">
+          <div className="kw-about-copy">
+            <div className="tag">— ¿qué hacemos?</div>
+            <h2 className="kw-about-title">
+              Todo tu colegio, en <em>un solo sistema</em>.
+            </h2>
+            <p>
+              Creamos tecnología para instituciones educativas: un sistema de
+              gestión (ERP) que ordena el trabajo administrativo y pedagógico,
+              desde la matrícula hasta las notas.
+            </p>
+            <p>
+              Menos papeles y hojas sueltas, y más tiempo para enseñar y
+              atender a las familias.
+            </p>
+          </div>
+
+          <div className="kw-orbit">
+            <div className="kw-orbit-core">
+              <img src="assets/logo.png" alt="KUI" />
+            </div>
+            <ul className="kw-orbit-list">
+              {ORBIT_MODULES.map((m, i) => (
+                <li key={m.title} className="kw-orbit-item" style={{ "--angle": `${i * (360 / ORBIT_MODULES.length)}deg` }}>
+                  <div className="role-orb kw-orbit-orb">
+                    <span className="role-orb-ring">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {m.icon}
+                      </svg>
+                      <span className="kw-orbit-name">{m.title}</span>
+                      {m.hint && <span className="kw-orbit-hint">{m.hint}</span>}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ── QueEsKuiSection — "¿Qué es KUIWEB?" + "¿Por qué elegir
    nuestros sistemas?" con texto a un lado y el Carousel (Bencho)
    al otro. El Carousel vive en carousel.jsx (window.Carousel). */
@@ -1376,6 +1441,7 @@ function ProductsPageFull({ showPlans = false } = {}) {
         </>
       ) : (
         <>
+          <QueHacemosSection />
           <QueEsKuiSection />
           <RoleShowcaseSection />
           <ImplementationSection />
